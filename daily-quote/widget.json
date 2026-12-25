@@ -1,1 +1,27 @@
-{"skill": "60bf71a4.57598d31", "harness": "1.1", "name": "Daily Quote", "prompt": "make a widget that says a quote every day, in both Arabic and English", "look": {"level": 3, "style": "Big opening mark", "idea": "Today's quote and who said it", "hero": "The quote, bold, beside a large opening mark on the side where its language starts", "archetype": "headline", "palette": "light purple with dark plum ink, deep plum with pale ink in dark mode", "type": "default, quote bold"}, "hosts": [], "location": false, "settings": [], "connector": null, "updates": [{"kind": "clock", "origin": "asked", "words": "every day", "every": 1440}]}
+{
+ "skill": "fdf2773c.325c7ab3",
+ "harness": "1.1",
+ "name": "Daily Quote",
+ "prompt": "make a widget that says a quote every day, in both Arabic and English, with more quotes about science and medicine",
+ "look": {
+  "level": 3,
+  "style": "Big opening mark",
+  "idea": "Today's quote and who said it",
+  "hero": "The quote, bold, beside a large opening mark on the side where its language starts",
+  "archetype": "headline",
+  "palette": "light purple with dark plum ink, deep plum with pale ink in dark mode",
+  "type": "default, quote bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "updates": [
+  {
+   "kind": "clock",
+   "origin": "asked",
+   "words": "every day",
+   "every": 1440
+  }
+ ]
+}
