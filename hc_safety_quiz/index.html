@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Healthcare safety quiz</title>
+<meta name="claude:search" content="A multiple-choice question bank on safety in healthcare systems: 400 questions in nine topics with 20 figures and an answer key. Practise by topic with instant feedback, sit a timed mock exam, review mistakes, drill questions whose answer is not the longest option, or search every question. Looks like a wall of hospital safety signs on signal yellow. Also: MCQ trainer, exam revision, test bank.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#15171a,#f1f1ec);--soft:light-dark(#5a5d62,#b0b3b6);--line:light-dark(#d5d6d3,#3b3f44);--card:light-dark(#fff,#212428);--hero:light-dark(#ffd100,#2b2e33);--blue:light-dark(#005a9c,#7cc0f5);--on:light-dark(#fff,#0c1a26);--ok:light-dark(#00713f,#63d39a);--okb:light-dark(#dff3e8,#143726);--no:light-dark(#b4141c,#ff9a94);--nob:light-dark(#fde5e4,#451b1c);--sel:light-dark(#e1eef8,#17344b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"DIN Alternate",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}.band>*{max-width:1200px;margin-inline:auto}
+.hero{background:var(--hero)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:800;margin:0 0 14px}
+p{margin:0 0 14px;max-width:68ch}
+button,input,select{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border:2px solid var(--ink);background:var(--card);border-radius:6px;padding:8px 16px;font-weight:600}
+button:hover:not(:disabled){background:var(--ink);color:var(--bg)}button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--blue);border-color:var(--blue);color:var(--on)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav{display:flex;align-items:center;gap:4px;padding:6px max(5vw,16px);overflow-x:auto;border-bottom:2px solid var(--ink)}
+nav a{flex:none;padding:10px 12px;color:inherit;text-decoration:none;font-weight:600;border-radius:6px}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.signs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:22px}
+.sign{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;text-align:left;border:0;border-radius:8px;padding:14px;font-weight:700;line-height:1.2;box-shadow:0 2px 0 rgb(0 0 0/.28)}
+.sign svg{width:84px;height:84px;display:block}
+.sign small{display:block;font-weight:500;font-size:14px;margin-top:6px}
+.bar{display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--line);margin-top:6px}.bar i{background:var(--ok)}.bar b{background:var(--no)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:40px}
+fieldset{border:0;padding:0;margin:0 0 16px}legend,label.l{font-weight:700;padding:0;margin-bottom:4px;display:block}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;line-height:1.3}.ck input{width:20px;height:20px;flex:none;accent-color:var(--blue);margin:0}
+select,input[type=search]{min-height:44px;border:2px solid var(--ink);border-radius:6px;background:var(--card);padding:8px 10px;max-width:100%}
+.rev{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.rev b{font-size:26px;line-height:1;display:block}
+.rev .row{flex:none}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:40px;align-items:start}
+.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.meta{color:var(--soft);font-size:15px;margin:0}
+.stem{font-size:clamp(21px,2.6vw,27px);line-height:1.3;font-weight:600;margin:6px 0 18px;text-wrap:pretty}
+.opt{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;font-weight:500;margin-bottom:10px;padding:12px 14px;line-height:1.35;border-color:var(--line)}
+.opt>b{font-size:20px}.opt em{font-style:normal;font-weight:700;font-size:15px}
+.opt:hover:not(:disabled){background:var(--sel);color:inherit;border-color:var(--blue)}.opt:disabled{opacity:1}
+.opt.sel{border-color:var(--blue);background:var(--sel)}.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.no{border-color:var(--no);background:var(--nob)}
+.ok em{color:var(--ok)}.no em{color:var(--no)}
+.sol{padding:14px 16px;background:var(--sel);border-radius:6px;margin:4px 0 16px}
+figure{margin:0 0 18px;background:#fff;color:#15171a;border:1px solid var(--line);border-radius:6px;padding:12px;text-align:center}
+figure img{max-width:100%;height:auto;max-height:420px;display:block;margin:auto}figcaption{font-size:15px;margin-top:8px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;max-height:52vh;overflow:auto;padding:4px}
+.map button{padding:0;font-size:15px;border:1px solid var(--line)}
+.map .sel{background:var(--sel)}.map .ok{background:var(--okb);color:var(--ok)}.map .no{background:var(--nob);color:var(--no)}.map [aria-current]{outline:3px solid var(--ink);outline-offset:0}
+.keys{font-size:14px;color:var(--soft);margin-top:14px}
+.item{padding:20px 0;border-top:1px solid var(--line)}.item ol{list-style:none;padding:0;margin:8px 0 0}.item li{padding:4px 10px;border-radius:4px}.item li.ok{background:var(--okb);font-weight:600}.item li.no{background:var(--nob)}
+.item h3{font-size:19px;line-height:1.35;margin:4px 0;font-weight:600}.item figure{max-width:560px;margin-top:12px}.item .sol{margin-top:10px}
+.figs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:20px}.figs figure{margin:0;display:flex;flex-direction:column}.figs img{margin:auto;max-height:280px}.figs button{margin-top:10px;background:#fff;color:#15171a;border-color:#15171a}
+.score{font-size:clamp(64px,12vw,130px);font-weight:800;line-height:.95}
+.res{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:2px 14px;padding:8px 0}.res span:last-of-type{text-align:right;font-weight:700}.res .bar{grid-column:1/-1;height:10px;margin:0}
+.warn{border:2px solid var(--no);border-radius:6px;padding:14px;margin-top:14px}
+@media(max-width:860px){.quiz{grid-template-columns:minmax(0,1fr);gap:24px}.map{max-height:240px}.keys{display:none}}
+@media(max-width:600px){.rev .row{flex-direction:column;align-items:stretch}.signs{gap:10px}.sign{grid-template-columns:62px 1fr;padding:10px 12px}.sign svg{width:62px;height:62px}}
+</style></head><body>
+<nav aria-label="Sections"><a href="#home">Topics</a><a href="#exam">Mock exam</a><a href="#session" id="navS" hidden>Current session</a><a href="#browse">All questions</a><a href="#figures">Figures</a></nav>
+<main>
+<section id="v-home" hidden>
+ <div class="band hero"><h1>Safety in healthcare systems</h1><p>400 multiple-choice questions with their answer key. Pick a sign to practise that topic; you see the answer after each question.</p><div class="signs" id="signs"></div></div>
+ <div class="band"><div class="two"><div><h2>Your progress</h2><div id="prog"></div></div><div><h2>Review</h2><div id="rev"></div></div></div></div>
+</section>
+<section id="v-exam" hidden><div class="band hero"><h1>Mock exam</h1><p>No feedback until you submit. You can change answers and jump between questions.</p></div>
+ <form class="band" id="form"><div class="two"><fieldset><legend>Topics</legend><div id="tops"></div><div class="row"><button type="button" id="all">Select all</button><button type="button" id="none">Clear</button></div></fieldset>
+ <div><p><label class="l" for="count">Number of questions</label><select id="count"><option>20</option><option selected>40</option><option>60</option><option>100</option><option value="999">All available</option></select></p>
+ <p><label class="l" for="time">Time limit</label><select id="time"><option value="0">No limit</option><option value="1" selected>1 minute per question</option><option value="1.5">1.5 minutes per question</option><option value="0.5">30 seconds per question</option></select></p>
+ <fieldset><legend>Question level (from the answer key)</legend><label class="ck"><input type="checkbox" id="lK" checked>Knowledge</label><label class="ck"><input type="checkbox" id="lU" checked>Understanding</label><label class="ck"><input type="checkbox" id="lS" checked>Skills: scenarios, figures and calculations</label></fieldset>
+ <label class="ck"><input type="checkbox" id="trick">Only questions where the longest option is wrong</label>
+ <label class="ck"><input type="checkbox" id="shuf" checked>Shuffle the answer options</label>
+ <p id="avail" class="meta" aria-live="polite"></p><button class="go" id="start">Start exam</button></div></div></form></section>
+<section id="v-session" class="band" hidden></section>
+<section id="v-browse" class="band" hidden><div><h1>All questions</h1><div class="row" style="margin:16px 0"><input type="search" id="find" placeholder="Search, e.g. leakage" aria-label="Search questions" style="flex:1 1 220px"><select id="bt" aria-label="Topic"></select><select id="bl" aria-label="Level"><option value="">All levels</option><option value="K">Knowledge</option><option value="U">Understanding</option><option value="S">Skills</option></select><label class="ck"><input type="checkbox" id="bs" checked>Show answers</label></div><p class="meta" id="bn" aria-live="polite"></p><div id="list"></div><button id="more">Show more</button></div></section>
+<section id="v-figures" class="band" hidden><div><h1>Figures</h1><p>All 20 figures from the question bank. <button class="go" id="fq" style="margin:6px 0">Practise the figure questions</button></p><div class="figs" id="figs"></div></div></section>
+</main>
+<script src="data.js"></script>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const KEY='hcSafetyQuiz1',byId=Object.fromEntries(QUESTIONS.map(q=>[q.id,q])),LV={K:'Knowledge',U:'Understanding',S:'Skills'},top=q=>+q.id.split('-')[0],tricky=q=>q.o[q.a].length<Math.max(...q.o.map(o=>o.length));
+let db={st:{},mark:[],ses:null};
+try{db={...db,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Signs follow the ISO 7010 shapes: blue = mandatory, yellow = warning, green = safe condition
+const tri=g=>`<path d="M50 9 94 86H6Z" fill="#ffd100" stroke="#15171a" stroke-width="7" stroke-linejoin="round"/>${g}`,
+ blu=g=>`<circle cx="50" cy="50" r="46" fill="#005a9c"/><g fill="#fff" stroke="none">${g}</g>`,
+ grn=g=>`<rect x="4" y="4" width="92" height="92" rx="5" fill="#00814a"/>${g}`,
+ arc=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#15171a" stroke-width="4"/>`,
+ blade=a=>`<path d="M53 54.8 59 44.4A18 18 0 0 0 41 44.4L47 54.8A6 6 0 0 1 53 54.8Z" transform="rotate(${a} 50 60)"/>`;
+const ICON=[
+ blu('<path d="M43 20h14l-3 40h-8z"/><circle cx="50" cy="73" r="7"/>'),
+ blu('<circle cx="32" cy="42" r="9"/><path d="M16 76V65q0-11 16-11t16 11v11z"/><circle cx="68" cy="42" r="9"/><path d="M52 76V65q0-11 16-11t16 11v11z"/><path d="M36 14h28v14H54l-5 6v-6H36z"/>'),
+ grn('<path d="M39 18h22v21h21v22H61v21H39V61H18V39h21z" fill="#fff"/>'),
+ blu('<path d="M70 21a17 17 0 0 0-22 21L23 67a7 7 0 0 0 10 10l25-25a17 17 0 0 0 21-22L69 40l-9-9z"/>'),
+ tri('<path d="M55 28 36 58h12l-5 21 21-30H52z" fill="#15171a"/>'),
+ tri('<path d="M47 56h6l4 24H43z" fill="#15171a"/><circle cx="50" cy="51" r="5" fill="#15171a"/><path d="M41 60a13 13 0 0 1 0-18M59 60a13 13 0 0 0 0-18M34 66a22 22 0 0 1 0-30M66 66a22 22 0 0 0 0-30" fill="none" stroke="#15171a" stroke-width="4"/>'),
+ tri(`<g fill="#15171a"><circle cx="50" cy="60" r="3.8"/>${blade(60)}${blade(180)}${blade(300)}</g>`),
+ tri(arc(50,48,10)+arc(40,66,10)+arc(60,66,10)+'<circle cx="50" cy="60" r="4.5" fill="#ffd100" stroke="#15171a" stroke-width="3"/>'),
+ blu('<path d="M29 25h12v-5h18v5h12v55H29z"/><path d="m38 54 9 9 16-20" fill="none" stroke="#005a9c" stroke-width="7"/>')];
+const tally=qs=>{let r=0,w=0;qs.forEach(q=>{const s=db.st[q.id];if(s)s.last?r++:w++});return{n:qs.length,r,w}};
+const bar=t=>`<div class="bar"><i style="width:${100*t.r/t.n}%"></i><b style="width:${100*t.w/t.n}%"></b></div>`;
+const pct=(a,b)=>b?Math.round(100*a/b):0;
+let ask=null,tick=0,limit=40;
+const fig=n=>`<figure><img src="figs/fig-${n}.png" alt="Figure ${n}: ${esc(FIGS[n])}"><figcaption><b>Figure ${n}.</b> ${esc(FIGS[n])}</figcaption></figure>`;
+
+function home(){
+ $('signs').innerHTML=TOPICS.map((t,i)=>{const c=tally(QUESTIONS.filter(q=>top(q)===i+1)),d=c.r+c.w;
+  return `<button class="sign" data-topic="${i+1}"><svg viewBox="0 0 100 100" aria-hidden="true">${ICON[i]}</svg><span>${esc(t)}<small>${d?`${d} of ${c.n} answered, ${pct(c.r,d)}% correct`:c.n+' questions'}</small>${bar(c)}</span></button>`}).join('');
+ const a=tally(QUESTIONS),d=a.r+a.w;
+ $('prog').innerHTML=`<div class="res"><span>Answered</span><span>${d} / 400</span>${bar(a)}</div>`+Object.entries(LV).map(([k,n])=>{const c=tally(QUESTIONS.filter(q=>q.c===k)),e=c.r+c.w;return `<div class="res"><span>${n}</span><span>${e?pct(c.r,e)+'%':'–'}</span>${bar(c)}</div>`}).join('')+`<p class="meta">Green is correct on your last attempt, red is wrong. Saved in this browser only.</p>`+(ask==='reset'?'<div class="warn"><p>Erase all answers, bookmarks and the current session?</p><div class="row"><button data-act="reset">Erase progress</button><button data-act="cancel">Keep it</button></div></div>':'<button data-act="askreset">Reset progress</button>');
+ $('rev').innerHTML=Object.entries(sets()).map(([k,[n,l,d]])=>`<div class="rev"><span><b>${l.length}</b>${n}</span><span class="row">${k==='tricky'?`<button class="go" data-set="${k}" data-exam="1" aria-label="Exam: ${n}">Exam</button>`:''}<button data-set="${k}" aria-label="Practise: ${n}" ${l.length?'':'disabled'}>Practise</button></span></div>`).join('');
+}
+function sets(){return{
+ wrong:['Questions you got wrong',QUESTIONS.filter(q=>db.st[q.id]&&!db.st[q.id].last)],
+ mark:['Bookmarked questions',QUESTIONS.filter(q=>db.mark.includes(q.id))],
+ tricky:['Correct answer is not the longest option',QUESTIONS.filter(tricky)],
+ calc:['Calculations with worked solutions',QUESTIONS.filter(q=>q.s)],
+ fresh:['Not answered yet (20 at random)',shuffle(QUESTIONS.filter(q=>!db.st[q.id])).slice(0,20)]}}
+function begin(title,qs,mode='study',o={}){
+ const ord={};qs.forEach(q=>ord[q.id]=o.shuf?shuffle([0,1,2,3]):[0,1,2,3]);
+ db.ses={title,mode,ids:qs.map(q=>q.id),ord,ans:{},i:0,min:o.min||0,end:o.min?Date.now()+o.min*60000*qs.length:0,done:false};
+ save();ask=null;go('session')}
+function record(id,k){const s=db.st[id]||{r:0,w:0},ok=k===byId[id].a;ok?s.r++:s.w++;s.last=ok;db.st[id]=s}
+function finish(){const s=db.ses;s.done=true;s.view='';if(s.mode==='exam')s.ids.forEach(id=>{if(id in s.ans)record(id,s.ans[id])});ask=null;save();session();scrollTo(0,0)}
+function session(){
+ const s=db.ses,v=$('v-session');clearInterval(tick);
+ if(!s){v.innerHTML='<div><h1>No session yet</h1><p>Pick a topic or start a mock exam.</p><a href="#home">See the topics</a></div>';return}
+ if(s.done)return result();
+ const id=s.ids[s.i],q=byId[id],A=s.ans[id],study=s.mode==='study',shown=study&&A!==undefined,n=Object.keys(s.ans).length,last=s.i===s.ids.length-1;
+ v.innerHTML=`<div class="quiz"><div><div class="top"><p class="meta"><b>${esc(s.title)}</b><br>Question ${s.i+1} of ${s.ids.length}</p><div class="row">${s.end?'<b id="clock" role="timer"></b>':''}<button data-act="mark" aria-pressed="${db.mark.includes(id)}">${db.mark.includes(id)?'Bookmarked':'Bookmark'}</button></div></div>
+ ${q.f?fig(q.f):''}<h1 class="stem" tabindex="-1" id="stem">${esc(q.q)}</h1>
+ ${s.ord[id].map((k,p)=>{const c=shown?(k===q.a?'ok':k===A?'no':''):k===A?'sel':'';return `<button class="opt ${c}" data-k="${k}" ${shown?'disabled':`aria-pressed="${k===A}"`}><b>${'abcd'[p]}</b><span>${esc(q.o[k])}</span><em>${c==='ok'?'Correct':c==='no'?'Your answer':''}</em></button>`}).join('')}
+ <div aria-live="polite">${shown?`<p><b>${A===q.a?'Correct.':'Not correct.'}</b></p>${q.s?`<div class="sol">${esc(q.s)}</div>`:''}`:''}</div>
+ <div class="row"><button data-act="prev" ${s.i?'':'disabled'}>Previous</button>${last?'':`<button data-act="next" class="${A!==undefined?'go':''}">Next</button>`}${last||!study?`<button data-act="end" class="${last?'go':''}">${study?'Finish':'Submit exam'}</button>`:''}</div>
+ ${ask==='end'?`<div class="warn"><p>${s.ids.length-n} question${s.ids.length-n===1?' is':'s are'} unanswered. ${study?'Finish':'Submit'} anyway?</p><div class="row"><button data-act="finish">${study?'Finish':'Submit'}</button><button data-act="cancel">Keep going</button></div></div>`:''}</div>
+ <aside><p class="meta" style="margin-bottom:8px">${n} answered of ${s.ids.length}</p><div class="map" id="map">${s.ids.map((x,i)=>{const a=s.ans[x];return `<button data-go="${i}" aria-label="Question ${i+1}" class="${a===undefined?'':study?(a===byId[x].a?'ok':'no'):'sel'}" ${i===s.i?'aria-current="true"':''}>${i+1}</button>`}).join('')}</div><p class="keys">Keys: A–D to answer, arrows to move, Enter for next, M to bookmark.</p></aside></div>`;
+ const m=$('map'),c=m.querySelector('[aria-current]');m.scrollTop=c.offsetTop-m.offsetTop-90;
+ if(s.end){const f=()=>{const t=Math.ceil((s.end-Date.now())/1000);if(db.ses!==s||s.done)return clearInterval(tick);if(t<=0)return finish();const e=$('clock');if(e)e.textContent=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')} left`};tick=setInterval(f,500);f()}
+}
+function item(q,o={}){const ord=o.ord||[0,1,2,3];return `<article class="item"><p class="meta">Topic ${top(q)}, question ${q.id.split('-')[1]} · ${LV[q.c]}</p><h3>${esc(q.q)}</h3>${q.f?fig(q.f):''}<ol>${ord.map((k,p)=>`<li class="${o.hide?'':k===q.a?'ok':k===o.a?'no':''}">${'abcd'[p]}. ${esc(q.o[k])}${o.hide?'':k===q.a?' (correct)':k===o.a?' (your answer)':''}</li>`).join('')}</ol>${q.s&&!o.hide?`<div class="sol">${esc(q.s)}</div>`:''}</article>`}
+function result(){
+ const s=db.ses,ok=s.ids.filter(i=>s.ans[i]===byId[i].a),bad=s.ids.filter(i=>s.ans[i]!==byId[i].a),study=s.mode==='study',n=study?Object.keys(s.ans).length:s.ids.length;
+ const miss=study?bad.filter(i=>i in s.ans):bad;
+ const ts=[...new Set(s.ids.map(i=>top(byId[i])))].sort((a,b)=>a-b);
+ $('v-session').innerHTML=`<div><div class="two"><div><p class="meta"><b>${esc(s.title)}</b></p><h1 class="score">${pct(ok.length,n)}%</h1><p>${ok.length} correct of ${n}${study?' answered':''}.</p><div class="row">${miss.length?'<button class="go" data-act="retry">Practise the missed ones</button>':''}<button data-act="again">Same questions again</button><a href="#home">All topics</a></div></div>
+ <div><h2>By topic</h2>${ts.map(t=>{const I=s.ids.filter(i=>top(byId[i])===t&&(!study||i in s.ans)),r=I.filter(i=>s.ans[i]===byId[i].a).length;return I.length?`<div class="res"><span>${esc(TOPICS[t-1])}</span><span>${r} / ${I.length}</span>${bar({n:I.length,r,w:I.length-r})}</div>`:''}).join('')}</div></div>
+ ${miss.length?`<h2 style="margin-top:36px">Missed questions</h2>${miss.map(i=>item(byId[i],{a:s.ans[i],ord:s.ord[i]})).join('')}`:''}</div>`}
+function act(a){const s=db.ses;
+ if(a==='askreset')ask='reset';
+ else if(a==='cancel')ask=null;
+ else if(a==='reset'){db={st:{},mark:[],ses:null};ask=null}
+ else if(a==='mark'){const id=s.ids[s.i];db.mark=db.mark.includes(id)?db.mark.filter(x=>x!==id):[...db.mark,id]}
+ else if(a==='prev'||a==='next'){move(s.i+(a==='next'?1:-1));return}
+ else if(a==='end'){if(Object.keys(s.ans).length<s.ids.length)ask='end';else return finish()}
+ else if(a==='finish')return finish();
+ else if(a==='retry')return begin('Missed: '+s.title.replace(/^Missed: /,''),s.ids.filter(i=>s.ans[i]!==byId[i].a&&(s.mode==='exam'||i in s.ans)).map(i=>byId[i]));
+ else if(a==='again')return begin(s.title,s.ids.map(i=>byId[i]),s.mode,{shuf:s.mode==='exam',min:s.min||0});
+ save();route(true)}
+function move(i){const s=db.ses;if(i<0||i>=s.ids.length)return;s.i=i;ask=null;save();session();$('stem').focus({preventScroll:true});if($('v-session').getBoundingClientRect().top<0)$('v-session').scrollIntoView()}
+function pick(k){const s=db.ses,id=s.ids[s.i];if(s.mode==='study'){if(id in s.ans)return;record(id,k)}s.ans[id]=k;save();session()}
+function pool(){const T=[...document.querySelectorAll('#tops input:checked')].map(x=>+x.value);return QUESTIONS.filter(q=>T.includes(top(q))&&$('l'+q.c).checked&&(!$('trick').checked||tricky(q)))}
+function avail(){const n=pool().length;$('avail').textContent=n?`${Math.min(n,+$('count').value)} questions, drawn from ${n} that match.`:'No questions match. Choose at least one topic and level.';$('start').disabled=!n}
+function browse(){const f=$('find').value.trim().toLowerCase(),t=+$('bt').value,l=$('bl').value,R=QUESTIONS.filter(q=>(!t||top(q)===t)&&(!l||q.c===l)&&(!f||(q.q+' '+q.o.join(' ')).toLowerCase().includes(f)));
+ $('bn').textContent=R.length?`${R.length} question${R.length===1?'':'s'}`:'Nothing matches. Try a shorter word or another topic.';$('list').innerHTML=R.slice(0,limit).map(q=>item(q,{hide:!$('bs').checked})).join('');$('more').hidden=R.length<=limit}
+const views={home,exam:avail,session,browse,figures(){}};
+function route(stay){let h=location.hash.slice(1);if(!views[h])h='home';for(const k in views)$('v-'+k).hidden=k!==h;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+h?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('navS').hidden=!db.ses;if(h!=='session')clearInterval(tick);views[h]();if(stay!==true)scrollTo(0,0)}
+const go=h=>{location.hash=h;route()};
+$('tops').innerHTML=TOPICS.map((t,i)=>`<label class="ck"><input type="checkbox" id="t${i+1}" value="${i+1}" checked>${esc(t)}</label>`).join('');
+$('bt').innerHTML='<option value="0">All topics</option>'+TOPICS.map((t,i)=>`<option value="${i+1}">${i+1}. ${esc(t)}</option>`).join('');
+$('figs').innerHTML=Object.keys(FIGS).map(n=>fig(n).replace('</figure>',`<button data-fig="${n}">Questions on this figure</button></figure>`)).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.topic){const t=+d.topic,s=db.ses;if(s&&!s.done&&s.topic===t)return go('session');begin(TOPICS[t-1],QUESTIONS.filter(q=>top(q)===t));db.ses.topic=t;save()}
+ else if(d.set){const x=sets()[d.set];d.exam?begin('Exam: longest option is wrong',shuffle(x[1]),'exam',{shuf:true}):begin(x[0],x[1])}
+ else if(d.fig)begin('Figure '+d.fig,QUESTIONS.filter(q=>q.f===+d.fig));
+ else if(d.k)pick(+d.k);else if(d.go)move(+d.go);else if(d.act)act(d.act)});
+$('fq').onclick=()=>begin('Figure questions',QUESTIONS.filter(q=>q.f));
+$('all').onclick=$('none').onclick=e=>{document.querySelectorAll('#tops input').forEach(x=>x.checked=e.target.id==='all');avail()};
+$('form').oninput=avail;
+$('form').onsubmit=e=>{e.preventDefault();const P=shuffle(pool()).slice(0,+$('count').value),m=+$('time').value;if(P.length){begin('Mock exam',P,'exam',{shuf:$('shuf').checked,min:m})}};
+for(const i of['find','bt','bl','bs'])$(i).oninput=()=>{limit=40;browse()};
+$('more').onclick=()=>{limit+=40;browse()};
+document.addEventListener('keydown',e=>{const s=db.ses;if($('v-session').hidden||!s||s.done||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ const k=e.key.toLowerCase(),p='abcd'.indexOf(k)>=0&&k.length===1?'abcd'.indexOf(k):'1234'.indexOf(k)>=0?+k-1:-1;
+ if(p>=0)pick(s.ord[s.ids[s.i]][p]);else if(k==='arrowright')move(s.i+1);else if(k==='arrowleft')move(s.i-1);else if(k==='m')act('mark');else if(k==='enter'&&!e.target.closest('button,a')){s.i<s.ids.length-1?move(s.i+1):act('end')}});
+addEventListener('hashchange',()=>{ask=null;route()});route();
+}</script>
+</body></html>
